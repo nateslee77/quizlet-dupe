@@ -11,7 +11,6 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  Plus,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
@@ -33,7 +32,6 @@ export function Navbar() {
   const links = [
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/folders', label: 'Folders', icon: FolderOpen },
-    { href: '/sets/new', label: 'New Set', icon: Plus },
   ];
 
   return (
@@ -58,10 +56,17 @@ export function Navbar() {
                 </GlassButton>
               </Link>
             ))}
-            <GlassButton variant="ghost" size="sm" onClick={handleSignOut}>
-              <LogOut className="h-4 w-4" />
-              Sign out
-            </GlassButton>
+            <div className="ml-2 flex items-center gap-2 rounded-xl bg-purple-50/60 px-3 py-1.5">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-purple-600 text-xs font-bold text-white">
+                {user.email?.charAt(0).toUpperCase() || '?'}
+              </div>
+              <span className="max-w-[140px] truncate text-sm text-purple-700">
+                {user.email}
+              </span>
+              <GlassButton variant="ghost" size="sm" onClick={handleSignOut}>
+                <LogOut className="h-4 w-4" />
+              </GlassButton>
+            </div>
           </div>
 
           {/* Mobile toggle */}
@@ -88,6 +93,12 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <div className="mt-2 flex items-center gap-3 rounded-xl bg-purple-50/60 px-4 py-3">
+              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-purple-600 text-xs font-bold text-white">
+                {user.email?.charAt(0).toUpperCase() || '?'}
+              </div>
+              <span className="truncate text-sm text-purple-700">{user.email}</span>
+            </div>
             <button
               onClick={() => {
                 setMobileOpen(false);

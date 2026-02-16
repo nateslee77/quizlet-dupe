@@ -36,23 +36,6 @@ export default function LoginPage() {
     router.refresh();
   };
 
-  const handleMagicLink = async () => {
-    if (!email) {
-      toast.error('Enter your email first');
-      return;
-    }
-    setLoading(true);
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: { emailRedirectTo: `${window.location.origin}/callback` },
-    });
-    setLoading(false);
-    if (error) {
-      toast.error(error.message);
-    } else {
-      toast.success('Check your email for a magic link!');
-    }
-  };
 
   return (
     <div className="flex min-h-[80vh] items-center justify-center">
@@ -94,22 +77,6 @@ export default function LoginPage() {
             {loading ? 'Signing in...' : 'Sign in'}
           </GlassButton>
         </form>
-
-        <div className="my-4 flex items-center gap-3">
-          <div className="h-px flex-1 bg-purple-200/40" />
-          <span className="text-xs text-purple-400">or</span>
-          <div className="h-px flex-1 bg-purple-200/40" />
-        </div>
-
-        <GlassButton
-          variant="default"
-          size="lg"
-          className="w-full"
-          onClick={handleMagicLink}
-          disabled={loading}
-        >
-          Send magic link
-        </GlassButton>
 
         <p className="mt-6 text-center text-sm text-purple-500">
           Don&apos;t have an account?{' '}
