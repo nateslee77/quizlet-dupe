@@ -1,5 +1,7 @@
 import { createServerSupabase } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
+
+export const dynamic = 'force-dynamic';
 import { BookOpen, Brain, Layers, Zap } from 'lucide-react';
 import Link from 'next/link';
 

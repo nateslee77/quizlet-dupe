@@ -1,6 +1,9 @@
 import { createServerSupabase } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
+
+export const dynamic = 'force-dynamic';
+
 import {
   BookOpen,
   FolderOpen,

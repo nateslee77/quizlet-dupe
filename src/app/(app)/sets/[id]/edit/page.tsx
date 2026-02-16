@@ -3,6 +3,8 @@ import { redirect, notFound } from 'next/navigation';
 import { SetEditor } from '@/components/sets/set-editor';
 import type { QuestionDraft } from '@/types/database';
 
+export const dynamic = 'force-dynamic';
+
 export default async function EditSetPage({
   params,
 }: {

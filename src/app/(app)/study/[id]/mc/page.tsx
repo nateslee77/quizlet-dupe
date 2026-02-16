@@ -2,6 +2,8 @@ import { createServerSupabase } from '@/lib/supabase/server';
 import { redirect, notFound } from 'next/navigation';
 import { MCStudy } from './client';
 
+export const dynamic = 'force-dynamic';
+
 export default async function MCPage({
   params,
 }: {

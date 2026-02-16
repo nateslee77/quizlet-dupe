@@ -2,6 +2,8 @@ import { createServerSupabase } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { SetEditor } from '@/components/sets/set-editor';
 
+export const dynamic = 'force-dynamic';
+
 export default async function NewSetPage() {
   const supabase = await createServerSupabase();
   const {
