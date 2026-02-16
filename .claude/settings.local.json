@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app:*)",
+      "Bash(npx shadcn@latest init:*)",
+      "Bash(npx shadcn@latest add button input label textarea tabs dialog dropdown-menu select toast toaster sonner card badge separator sheet tooltip -y)",
+      "Bash(npx shadcn@latest add button input label textarea tabs dialog dropdown-menu select sonner card badge separator sheet tooltip --yes)",
+      "Bash(npm install:*)",
+      "Bash(npx vitest run:*)",
+      "Bash(git init:*)"
+    ]
+  }
+}
